@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Countdown Timer</h1>
+      <p class="subtitle">Set your timer and focus</p>
+    </header>
+
+    <!-- Presets -->
+    <div class="presets">
+      <button class="preset" data-seconds="60">1 min</button>
+      <button class="preset" data-seconds="300">5 min</button>
+      <button class="preset" data-seconds="600">10 min</button>
+      <button class="preset active" data-seconds="1500">25 min</button>
+      <button class="preset" data-seconds="3600">1 hr</button>
+      <button class="preset" data-seconds="7200">2 hr</button>
+    </div>
+
+    <!-- Timer Display -->
+    <div class="timer-container" id="timer-container">
+      <svg class="progress-ring" viewBox="0 0 260 260">
+        <circle class="ring-bg" cx="130" cy="130" r="120" />
+        <circle class="ring-fg" id="ring-fg" cx="130" cy="130" r="120" />
+      </svg>
+      <div class="timer-display">
+        <span id="timer-text">25:00</span>
+        <span class="timer-label" id="timer-label">Ready</span>
+      </div>
+    </div>
+
+    <!-- Custom Time Input -->
+    <div class="custom-input" id="custom-input">
+      <div class="time-inputs">
+        <div class="input-group">
+          <input type="number" id="input-hrs" min="0" max="23" value="0" placeholder="0">
+          <label>HRS</label>
+        </div>
+        <span class="colon">:</span>
+        <div class="input-group">
+          <input type="number" id="input-min" min="0" max="59" value="25" placeholder="0">
+          <label>MIN</label>
+        </div>
+        <span class="colon">:</span>
+        <div class="input-group">
+          <input type="number" id="input-sec" min="0" max="59" value="0" placeholder="0">
+          <label>SEC</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="start-btn" class="ctrl-btn start" title="Start">▶</button>
+      <button id="pause-btn" class="ctrl-btn pause hidden" title="Pause">⏸</button>
+      <button id="resume-btn" class="ctrl-btn start hidden" title="Resume">▶</button>
+      <button id="reset-btn" class="ctrl-btn reset" title="Reset">↺</button>
+      <button id="fullscreen-btn" class="ctrl-btn fullscreen" title="Fullscreen">⛶</button>
+    </div>
+
+    <!-- Alarm Sound Select -->
+    <div class="alarm-select">
+      <label>Alarm:</label>
+      <select id="alarm-choice">
+        <option value="beep">Beep</option>
+        <option value="chime">Chime</option>
+        <option value="alert">Alert</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Fullscreen overlay -->
+  <div id="fullscreen-overlay" class="fullscreen-overlay hidden">
+    <div class="fs-timer" id="fs-timer">25:00</div>
+    <div class="fs-label" id="fs-label">Time's up!</div>
+    <button id="fs-close" class="fs-close-btn">✕ Close</button>
+  </div>
+
+  <footer>
+    <p>Built with ❤️ | <a href="https://github.com/mrcrysta1/countdown-timer">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
